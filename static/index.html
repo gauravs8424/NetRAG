@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091219">
+  <title>NetRAG — Network Engineering Copilot</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="NetRAG home"><span class="brand-mark">N<span>R</span></span><span class="brand-name">Net<span>RAG</span><small>NETWORK COPILOT</small></span></a>
+      <div class="workspace-label"><span class="pulse"></span> LOCAL WORKSPACE</div>
+      <div class="side-heading">KNOWLEDGE BASE <span id="doc-count">0</span></div>
+      <div id="documents" class="document-list"><div class="empty-docs">Your library is empty.<br>Upload a runbook to begin.</div></div>
+      <label class="upload-button" for="file-input"><span>＋</span> Add documents<input id="file-input" type="file" accept=".pdf,.md,.markdown,.txt" multiple></label>
+      <div class="sidebar-bottom"><span class="shield">◈</span><span>Documents stay on this machine</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="mobile-brand">Net<span>RAG</span></div><div id="mode-pill" class="mode-pill"><i></i> Evidence mode</div><button class="icon-button" id="about-button" title="About NetRAG">ⓘ</button></header>
+      <section class="conversation" id="conversation">
+        <div id="welcome" class="welcome">
+          <div class="hero-icon"><span>⌁</span></div>
+          <div class="eyebrow">NETWORK ENGINEERING, GROUNDED</div>
+          <h1>Answers from your<br><em>network knowledge.</em></h1>
+          <p>Ask about routing, switching, security, or operations.<br>NetRAG answers from your documents and shows its sources.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-query="What should I check when an OSPF neighbor stays in EXSTART?"> <span>⌁</span><b>OSPF neighbor stuck in EXSTART</b><small>Troubleshooting</small><i>↗</i></button>
+            <button class="suggestion" data-query="What is our standard for switch port security?"> <span>◇</span><b>Switch port security standard</b><small>Configuration standard</small><i>↗</i></button>
+            <button class="suggestion" data-query="Summarize the BGP failover procedure."> <span>⇄</span><b>BGP failover procedure</b><small>Change procedure</small><i>↗</i></button>
+          </div>
+          <div class="welcome-hint">Add your network docs in the sidebar to get started <span>←</span></div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+      <div class="composer-wrap"><form id="ask-form" class="composer"><textarea id="question" rows="1" maxlength="2000" placeholder="Ask about a network issue or procedure…" aria-label="Your question"></textarea><div class="composer-bottom"><span><kbd>Enter</kbd> to ask <span class="dot-sep">·</span> <kbd>Shift + Enter</kbd> for a new line</span><button type="submit" id="send-button" aria-label="Send question">↑</button></div></form><div class="disclaimer">NetRAG uses your documentation as evidence. Verify operational changes before deployment.</div></div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="about-dialog"><button class="dialog-close" id="close-dialog">×</button><div class="eyebrow">ABOUT NETRAG</div><h2>Your docs. Traceable answers.</h2><p>NetRAG retrieves relevant passages from your local library and cites the documents they came from. Without an LLM endpoint it shows the evidence directly. Configure an OpenAI-compatible endpoint for synthesized answers.</p><p class="privacy-note">Files and the search index are stored locally. NetRAG never connects to network devices.</p></dialog>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
